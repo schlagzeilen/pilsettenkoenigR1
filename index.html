@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pilsettenkönig</title>
+  <style>
+    /* ============================================
+       ALLGEMEIN
+       ============================================ */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 20px;
+      background: #f5f5f5;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    h1 {
+      text-align: center;
+      color: #2196F3;
+      margin-bottom: 20px;
+      font-size: 28px;
+    }
+
+    h2 {
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+
+    h3 {
+      font-size: 16px;
+      margin: 20px 0 10px 0;
+      color: #555;
+    }
+
+    /* ============================================
+       COLLAPSIBLE SECTIONS
+       ============================================ */
+    .collapsible {
+      background: white;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      overflow: hidden;
+    }
+
+    .section-header {
+      cursor: pointer;
+      background: #e3f2fd;
+      padding: 15px 20px;
+      border: none;
+      width: 100%;
+      text-align: left;
+      font-size: 18px;
+      font-weight: bold;
+      color: #1976D2;
+      display: flex;
+      align-items: center;
+      transition: background 0.2s;
+      user-select: none;
+    }
+
+    .section-header:hover {
+      background: #bbdefb;
+    }
+
+    .section-header::before {
+      content: '⊕';
+      margin-right: 10px;
+      font-size: 20px;
+      transition: transform 0.3s;
+    }
+
+    .collapsible.open .section-header::before {
+      transform: rotate(45deg);
+    }
+
+    .section-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease-out;
+      padding: 0 20px;
+    }
+
+    .collapsible.open .section-content {
+      max-height: 2500px;
+      padding: 20px;
+    }
+
+    /* ============================================
+       FORM ELEMENTS
+       ============================================ */
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-weight: 500;
+      color: #555;
+    }
+
+    .info-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      min-width: 20px;
+      min-height: 20px;
+      padding: 0;
+      margin: 0;
+      font-size: 14px;
+      background: #2196F3;
+      color: white;
+      border-radius: 50%;
+      cursor: help;
+      border: none;
+      box-shadow: none;
+    }
+
+    .info-btn:hover {
+      background: #1976D2;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .info-text {
+      display: none;
+      background: #e3f2fd;
+      border-left: 3px solid #2196F3;
+      padding: 10px;
+      margin-top: 5px;
+      margin-bottom: 10px;
+      font-size: 14px;
+      line-height: 1.5;
+      color: #555;
+      border-radius: 4px;
+    }
+
+    .info-text.show {
+      display: block;
+    }
+
+    input[type="number"],
+    select {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid #e0e0e0;
+      border-radius: 8px;
+      font-size: 16px;
+      font-family: inherit;
+      transition: border-color 0.2s;
+    }
+
+    input[type="number"]:focus,
+    select:focus {
+      outline: none;
+      border-color: #2196F3;
+    }
+
+    /* ============================================
+       PROMILLEANZEIGE
+       ============================================ */
+    #promille-display {
+      text-align: center;
+      padding: 50px 20px;
+      background: white;
+      border-radius: 12px;
+      margin: 20px 0;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .promille-value {
+      font-size: 72px;
+      font-weight: bold;
+      color: #333;
+      margin-bottom: 10px;
+    }
+
+    .promille-emoji {
+      font-size: 56px;
+    }
+
+    /* ============================================
+       BUTTONS
+       ============================================ */
+    button {
+      min-height: 48px;
+      min-width: 100px;
+      padding: 14px 24px;
+      font-size: 16px;
+      font-weight: 500;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin: 5px;
+      transition: all 0.2s;
+      font-family: inherit;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+    }
+
+    button:active {
+      transform: translateY(0);
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    #apply-config {
+      background: #2196F3;
+      color: white;
+      width: 100%;
+      font-size: 18px;
+      margin-top: 10px;
+    }
+
+    #apply-config:hover {
+      background: #1976D2;
+    }
+
+    .drink-btn {
+      background: #4CAF50;
+      color: white;
+      flex: 1;
+    }
+
+    .drink-btn:hover {
+      background: #45a049;
+    }
+
+    .meal-btn {
+      background: #FF9800;
+      color: white;
+      flex: 1;
+    }
+
+    .meal-btn:hover {
+      background: #F57C00;
+    }
+
+    /* ============================================
+       ACTION BUTTONS LAYOUT
+       ============================================ */
+    #action-buttons {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .button-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    /* ============================================
+       FOOTER
+       ============================================ */
+    footer {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      margin-top: 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    #reset-btn {
+      background: #f44336;
+      color: white;
+      width: 100%;
+      margin-bottom: 20px;
+    }
+
+    #reset-btn:hover {
+      background: #d32f2f;
+    }
+
+    .disclaimer {
+      background: #fff3cd;
+      border: 2px solid #ffc107;
+      border-radius: 8px;
+      padding: 15px;
+      margin-top: 20px;
+    }
+
+    .disclaimer h3 {
+      color: #856404;
+      margin-top: 0;
+      margin-bottom: 10px;
+      font-size: 18px;
+    }
+
+    .disclaimer p {
+      margin-bottom: 10px;
+      color: #856404;
+      font-size: 14px;
+    }
+
+    .disclaimer p:last-child {
+      margin-bottom: 0;
+    }
+
+    .disclaimer strong {
+      color: #d32f2f;
+    }
+
+    /* ============================================
+       RESPONSIVE
+       ============================================ */
+    @media (max-width: 480px) {
+      body {
+        padding: 15px;
+      }
+
+      h1 {
+        font-size: 24px;
+      }
+
+      .promille-value {
+        font-size: 60px;
+      }
+
+      .promille-emoji {
+        font-size: 48px;
+      }
+
+      .button-row {
+        flex-direction: column;
+      }
+
+      .drink-btn,
+      .meal-btn {
+        width: 100%;
+        margin: 5px 0;
+      }
+
+      button {
+        min-height: 44px;
+      }
+    }
+
+    @media (max-width: 320px) {
+      .promille-value {
+        font-size: 48px;
+      }
+
+      .promille-emoji {
+        font-size: 40px;
+      }
+    }
+
+    /* ============================================
+       UTILITY
+       ============================================ */
+    .text-center {
+      text-align: center;
+    }
+
+    .mt-20 {
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Haupt-Container -->
+  <div id="app">
+    <h1>🍺 Pilsettenkönig</h1>
+
+    <!-- ============================================
+         KONFIGURATIONSBEREICH
+         ============================================ -->
+    <section id="config-section" class="collapsible open">
+      <button class="section-header" type="button">
+        Konfiguration
+      </button>
+      <div class="section-content">
+        
+        <!-- Feld 1: Geschlecht -->
+        <div class="form-group">
+          <label for="geschlecht">
+            Biologisches Geschlecht
+            <button type="button" class="info-btn" data-info="info-geschlecht">ℹ️</button>
+          </label>
+          <div id="info-geschlecht" class="info-text">
+            Männer haben durchschnittlich mehr Körperwasser als Frauen und bauen Alkohol etwas schneller ab.
+          </div>
+          <select id="geschlecht">
+            <option value="">Bitte wählen...</option>
+            <option value="maennlich">Männlich</option>
+            <option value="weiblich">Weiblich</option>
+          </select>
+        </div>
+
+        <!-- Feld 2: Alter -->
+        <div class="form-group">
+          <label for="alter">
+            Alter (Jahre)
+            <button type="button" class="info-btn" data-info="info-alter">ℹ️</button>
+          </label>
+          <div id="info-alter" class="info-text">
+            Mit zunehmendem Alter sinkt der Körperwasseranteil und die Leber arbeitet etwas langsamer.
+          </div>
+          <input type="number" id="alter" min="18" max="99" placeholder="z.B. 30">
+        </div>
+
+        <!-- Feld 3: Körpergröße -->
+        <div class="form-group">
+          <label for="groesse">
+            Körpergröße (cm)
+            <button type="button" class="info-btn" data-info="info-groesse">ℹ️</button>
+          </label>
+          <div id="info-groesse" class="info-text">
+            Größere Menschen haben mehr Körperwasser, wodurch sich der Alkohol stärker verdünnt.
+          </div>
+          <input type="number" id="groesse" min="140" max="220" placeholder="z.B. 180">
+        </div>
+
+        <!-- Feld 4: Körpergewicht -->
+        <div class="form-group">
+          <label for="gewicht">
+            Körpergewicht (kg)
+            <button type="button" class="info-btn" data-info="info-gewicht">ℹ️</button>
+          </label>
+          <div id="info-gewicht" class="info-text">
+            Je mehr du wiegst, desto mehr Körperwasser hast du und desto niedriger steigt dein Promillewert.
+          </div>
+          <input type="number" id="gewicht" min="40" max="200" step="0.1" placeholder="z.B. 80">
+        </div>
+
+        <!-- Feld 5: Körperbau -->
+        <div class="form-group">
+          <label for="koerperbau">
+            Körperbau
+            <button type="button" class="info-btn" data-info="info-koerperbau">ℹ️</button>
+          </label>
+          <div id="info-koerperbau" class="info-text">
+            Muskeln enthalten mehr Wasser als Fett. Muskulöse Menschen vertragen daher bei gleichem Gewicht etwas mehr.
+          </div>
+          <select id="koerperbau">
+            <option value="">Bitte wählen...</option>
+            <option value="sehr_duenn">Sehr dünn/untergewichtig</option>
+            <option value="schlank">Schlank/dünn</option>
+            <option value="normal">Normal</option>
+            <option value="muskuloes_sportlich">Muskulös/sportlich</option>
+            <option value="sehr_muskuloes">Sehr muskulös</option>
+            <option value="leicht_uebergewichtig">Leicht übergewichtig</option>
+            <option value="uebergewichtig">Übergewichtig</option>
+            <option value="stark_uebergewichtig">Stark übergewichtig</option>
+          </select>
+        </div>
+
+        <!-- Feld 6: Trinkgewohnheiten -->
+        <div class="form-group">
+          <label for="trinkgewohnheiten">
+            Trinkgewohnheiten
+            <button type="button" class="info-btn" data-info="info-trinkgewohnheiten">ℹ️</button>
+          </label>
+          <div id="info-trinkgewohnheiten" class="info-text">
+            Regelmäßiges Trinken trainiert deine Leber: Sie produziert mehr Enzyme zum Alkoholabbau. Wie oft du trinkst ist wichtiger als die Menge! Als Richtwert gilt: mind. 1-2 Bier/Wein/Schnaps pro Trinkgelegenheit.
+          </div>
+          <select id="trinkgewohnheiten">
+            <option value="">Bitte wählen...</option>
+            <option value="abstinent">Abstinent/Sehr selten (&lt;1x pro Monat)</option>
+            <option value="gelegentlich">Gelegentlich (1-4x pro Monat)</option>
+            <option value="sozial">Sozial/Moderat (1-3x pro Woche)</option>
+            <option value="regelmaessig">Regelmäßig (4-6x pro Woche)</option>
+            <option value="taeglich">Täglich</option>
+            <option value="stark">Stark (täglich, große Mengen)</option>
+          </select>
+        </div>
+
+        <!-- Feld 7: Leber-Gesundheit -->
+        <div class="form-group">
+          <label for="leber">
+            Leber-Gesundheit
+            <button type="button" class="info-btn" data-info="info-leber">ℹ️</button>
+          </label>
+          <div id="info-leber" class="info-text">
+            Die Leber baut Alkohol ab. Bei Lebererkrankungen funktioniert das langsamer.
+          </div>
+          <select id="leber">
+            <option value="">Bitte wählen...</option>
+            <option value="gesund">Gesund</option>
+            <option value="leichte_fettleber">Leichte Fettleber</option>
+            <option value="fettleber">Fettleber</option>
+            <option value="lebererkrankung">Lebererkrankung</option>
+          </select>
+        </div>
+
+        <!-- Feld 8: Letzte Mahlzeit -->
+        <div class="form-group">
+          <label for="letzte_mahlzeit">
+            Wann hast du zuletzt gegessen?
+            <button type="button" class="info-btn" data-info="info-mahlzeit">ℹ️</button>
+          </label>
+          <div id="info-mahlzeit" class="info-text">
+            Essen im Magen verzögert die Alkoholaufnahme ins Blut. Auf nüchternen Magen steigt der Promillewert schneller.
+          </div>
+          <select id="letzte_mahlzeit">
+            <option value="">Bitte wählen...</option>
+            <option value="nuechtern">Nüchtern (mehr als 4 Stunden her)</option>
+            <option value="vor_3_4h">Letzte Mahlzeit vor 3-4 Stunden</option>
+            <option value="vor_2_3h">Letzte Mahlzeit vor 2-3 Stunden</option>
+            <option value="vor_1_2h">Letzte Mahlzeit vor 1-2 Stunden</option>
+            <option value="gerade_gegessen">Gerade gegessen (vor weniger als 1 Stunde)</option>
+          </select>
+        </div>
+
+        <button id="apply-config">Anwenden</button>
+      </div>
+    </section>
+
+    <!-- ============================================
+         PROMILLEANZEIGE
+         ============================================ -->
+    <section id="promille-display">
+      <div class="promille-value">0,00‰</div>
+      <div class="promille-emoji">😊</div>
+    </section>
+
+    <!-- ============================================
+         GETRÄNKE/MAHLZEITEN BUTTONS
+         ============================================ -->
+    <section id="action-buttons">
+      <div class="button-row">
+        <button class="drink-btn" data-type="bier">+1 Bier (0,5l)</button>
+        <button class="drink-btn" data-type="sekt">+1 Sekt (0,33l)</button>
+        <button class="drink-btn" data-type="schnaps">+1 Schnaps (4cl)</button>
+      </div>
+      <div class="button-row">
+        <button class="meal-btn" data-type="snack">+1 Snack</button>
+        <button class="meal-btn" data-type="mahlzeit">+1 Mahlzeit</button>
+      </div>
+    </section>
+
+    <!-- ============================================
+         FOOTER
+         ============================================ -->
+    <footer>
+      <button id="reset-btn">Daten zurücksetzen</button>
+
+      <div class="disclaimer">
+        <h3>⚠️ Haftungsausschluss</h3>
+        <p>Diese App dient ausschließlich zu Informationszwecken. Die berechneten Promillewerte sind Schätzungen und können um ±20-30% von den tatsächlichen Werten abweichen.</p>
+        <p><strong>Fahren Sie NIEMALS mit Alkohol im Blut!</strong> In Deutschland gilt eine Promillegrenze von 0,5‰ (0,0‰ in der Probezeit).</p>
+        <p>Die App berücksichtigt nicht alle individuellen Faktoren (Medikamente, Krankheiten, genetische Unterschiede). Bei Unsicherheit konsultieren Sie einen Arzt.</p>
+        <p>Rechtlich relevante Werte können nur durch Atemalkoholtest oder Blutprobe bestimmt werden.</p>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    /* ============================================
+       KONFIGURATION - PARAMETER
+       ============================================ */
+    
+    const CONFIG = {
+      // R-Wert Basis nach Geschlecht
+      R_BASIS: {
+        maennlich: 0.68,
+        weiblich: 0.55
+      },
+      
+      // Körperbau-Modifikatoren
+      KOERPERBAU_MOD: {
+        sehr_duenn: -0.06,
+        schlank: -0.03,
+        normal: 0.00,
+        muskuloes_sportlich: +0.02,
+        sehr_muskuloes: +0.05,
+        leicht_uebergewichtig: -0.03,
+        uebergewichtig: -0.05,
+        stark_uebergewichtig: -0.08
+      },
+      
+      // Alters-Reduktion für R-Wert
+      ALTER_REDUKTION: {
+        '18-30': 0.00,
+        '31-40': 0.02,
+        '41-50': 0.05,
+        '51-60': 0.08,
+        '61-70': 0.12,
+        '71+': 0.15
+      },
+      
+      // Abbaurate Basis nach Geschlecht und Trinkgewohnheiten
+      ABBAURATE_BASIS: {
+        maennlich: {
+          abstinent: 0.10,
+          gelegentlich: 0.11,
+          sozial: 0.12,
+          regelmaessig: 0.14,
+          taeglich: 0.17,
+          stark: 0.20
+        },
+        weiblich: {
+          abstinent: 0.085,
+          gelegentlich: 0.095,
+          sozial: 0.10,
+          regelmaessig: 0.12,
+          taeglich: 0.15,
+          stark: 0.17
+        }
+      },
+      
+      // Alters-Modifikator für Abbaurate
+      ALTER_MOD_ABBAU: {
+        '18-40': 1.00,
+        '41-50': 0.95,
+        '51-60': 0.90,
+        '61-70': 0.85,
+        '71+': 0.75
+      },
+      
+      // Leber-Modifikator
+      LEBER_MOD: {
+        gesund: 1.00,
+        leichte_fettleber: 0.90,
+        fettleber: 0.80,
+        lebererkrankung: 0.65
+      },
+      
+      // Initiale Magenfüllung
+      INITIAL_MAGENFUELLUNG: {
+        'nuechtern': 0.0,
+        'vor_3_4h': 0.15,
+        'vor_2_3h': 0.40,
+        'vor_1_2h': 0.70,
+        'gerade_gegessen': 1.0
+      }
+    };
+    
+    /* ============================================
+       GETRÄNKE-KONFIGURATION
+       ============================================ */
+    
+    const GETRAENKE_CONFIG = {
+      bier: {
+        menge_ml: 500,
+        alkohol_prozent: 0.05,  // 5%
+        trinkdauer_min: 30
+      },
+      sekt: {
+        menge_ml: 330,
+        alkohol_prozent: 0.11,  // 11%
+        trinkdauer_min: 30
+      },
+      schnaps: {
+        menge_ml: 40,
+        alkohol_prozent: 0.40,  // 40%
+        trinkdauer_min: 0
+      }
+    };
+    
+    /* ============================================
+       MAHLZEITEN-KONFIGURATION (NEU Session 4)
+       ============================================ */
+    
+    const MAHLZEITEN_VERDAUUNG = {
+      snack: {
+        start_fuellung: 0.30,
+        abbaurate_pro_stunde: 0.12,  // 12%/h
+        dauer_stunden: 2.5
+      },
+      normale_mahlzeit: {
+        start_fuellung: 0.60,
+        abbaurate_pro_stunde: 0.15,  // 15%/h
+        dauer_stunden: 4.0
+      },
+      grosse_mahlzeit: {
+        start_fuellung: 1.00,
+        abbaurate_pro_stunde: 0.20,  // 20%/h
+        dauer_stunden: 5.0
+      }
+    };
+    
+    /* ============================================
+       RESORPTIONSZEIT-KONFIGURATION (NEU Session 4)
+       ============================================ */
+    
+    const RESORPTIONSZEIT_CONFIG = {
+      min_minuten: 60,   // Bei leerem Magen
+      max_minuten: 240   // Bei vollem Magen
+    };
+    
+    /* ============================================
+       PROMILLE-SMILEYS
+       ============================================ */
+    
+    const PROMILLE_SMILEYS = [
+      { max: 0.3, emoji: '😊', label: 'Leicht angeheitert' },
+      { max: 0.5, emoji: '😄', label: 'Beschwingt' },
+      { max: 0.8, emoji: '🥴', label: 'Betrunken' },
+      { max: 1.2, emoji: '😵', label: 'Stark betrunken' },
+      { max: Infinity, emoji: '🤢', label: 'Sehr stark betrunken' }
+    ];
+    
+    /* ============================================
+       STATE MANAGEMENT
+       ============================================ */
+    
+    let userConfig = {
+      geschlecht: null,
+      alter: null,
+      groesse: null,
+      gewicht: null,
+      koerperbau: null,
+      trinkgewohnheiten: null,
+      leber_gesundheit: null,
+      letzte_mahlzeit: null,
+      config_timestamp: null,  // NEU: Für initiale Magenfüllung
+      // Berechnete Werte:
+      koerperwasser_L: null,
+      r_wert: null,
+      abbaurate: null
+    };
+    
+    let konsumListe = [];
+    
+    const STORAGE_KEYS = {
+      CONFIG: 'pilsettenkonig_config',
+      KONSUM: 'pilsettenkonig_konsum',
+      VERSION: 'pilsettenkonig_version'
+    };
+    
+    let updateInterval = null;
+    
+    /* ============================================
+       HILFSFUNKTIONEN
+       ============================================ */
+    
+    function getAlterReduktion(alter) {
+      if (alter <= 30) return CONFIG.ALTER_REDUKTION['18-30'];
+      if (alter <= 40) return CONFIG.ALTER_REDUKTION['31-40'];
+      if (alter <= 50) return CONFIG.ALTER_REDUKTION['41-50'];
+      if (alter <= 60) return CONFIG.ALTER_REDUKTION['51-60'];
+      if (alter <= 70) return CONFIG.ALTER_REDUKTION['61-70'];
+      return CONFIG.ALTER_REDUKTION['71+'];
+    }
+    
+    function getAlterModAbbau(alter) {
+      if (alter <= 40) return CONFIG.ALTER_MOD_ABBAU['18-40'];
+      if (alter <= 50) return CONFIG.ALTER_MOD_ABBAU['41-50'];
+      if (alter <= 60) return CONFIG.ALTER_MOD_ABBAU['51-60'];
+      if (alter <= 70) return CONFIG.ALTER_MOD_ABBAU['61-70'];
+      return CONFIG.ALTER_MOD_ABBAU['71+'];
+    }
+    
+    /* ============================================
+       BERECHNUNGSFUNKTIONEN (BASIS)
+       ============================================ */
+    
+    // Watson-Formel für Körperwasser
+    function berechneKoerperwasser(geschlecht, alter, groesse, gewicht) {
+      if (geschlecht === 'maennlich') {
+        return 2.447 - (0.09516 * alter) + (0.1074 * groesse) + (0.3362 * gewicht);
+      } else {
+        return -2.097 + (0.1069 * groesse) + (0.2466 * gewicht);
+      }
+    }
+    
+    // R-Wert berechnen
+    function berechneRWert(geschlecht, alter, koerperbau) {
+      const r_basis = CONFIG.R_BASIS[geschlecht];
+      const koerperbau_mod = CONFIG.KOERPERBAU_MOD[koerperbau];
+      const alter_reduktion = getAlterReduktion(alter);
+      
+      return r_basis * (1 + koerperbau_mod) * (1 - alter_reduktion);
+    }
+    
+    // Abbaurate berechnen
+    function berechneAbbaurate(geschlecht, trinkgewohnheiten, alter, leber) {
+      const basis = CONFIG.ABBAURATE_BASIS[geschlecht][trinkgewohnheiten];
+      const alter_mod = getAlterModAbbau(alter);
+      const leber_mod = CONFIG.LEBER_MOD[leber];
+      
+      return basis * alter_mod * leber_mod;
+    }
+    
+    /* ============================================
+       MAGENFÜLLUNG BERECHNEN (NEU Session 4)
+       ============================================ */
+    
+    // Magenfüllung einer einzelnen Mahlzeit über Zeit
+    function getMagenfuellung(mahlzeitTyp, stundenSeitMahlzeit) {
+      // Mapping: 'snack' → snack, 'mahlzeit' → normale_mahlzeit
+      let mahlzeitKey;
+      if (mahlzeitTyp === 'snack') {
+        mahlzeitKey = 'snack';
+      } else if (mahlzeitTyp === 'mahlzeit') {
+        mahlzeitKey = 'normale_mahlzeit';
+      } else {
+        mahlzeitKey = mahlzeitTyp; // z.B. 'grosse_mahlzeit'
+      }
+      
+      const config = MAHLZEITEN_VERDAUUNG[mahlzeitKey];
+      const fuellung = config.start_fuellung - (config.abbaurate_pro_stunde * stundenSeitMahlzeit);
+      
+      return Math.max(0, fuellung); // Minimum 0%
+    }
+    
+    // Aktuelle Magenfüllung (Maximum aller Mahlzeiten)
+    function berechneAktuelleMagenfuellung(zeitpunkt) {
+      let max_fuellung = 0;
+      
+      // 1. Initiale Magenfüllung aus Konfiguration
+      if (userConfig.config_timestamp && userConfig.letzte_mahlzeit) {
+        const initial_fuellung_start = CONFIG.INITIAL_MAGENFUELLUNG[userConfig.letzte_mahlzeit];
+        
+        if (initial_fuellung_start > 0) {
+          const stunden_seit_config = (zeitpunkt - userConfig.config_timestamp) / (1000 * 60 * 60);
+          
+          // Abbau mit 20%/h (wie große Mahlzeit)
+          const fuellung = initial_fuellung_start - (0.20 * stunden_seit_config);
+          max_fuellung = Math.max(max_fuellung, Math.max(0, fuellung));
+        }
+      }
+      
+      // 2. Alle hinzugefügten Mahlzeiten
+      for (let item of konsumListe) {
+        if (item.typ === 'snack' || item.typ === 'mahlzeit') {
+          // FIX: Nur Mahlzeiten berücksichtigen, die VOR oder ZUM Zeitpunkt waren
+          // Verhindert "Zeitreise-Bug" bei Mahlzeiten nach Getränken
+          if (item.zeitpunkt <= zeitpunkt) {
+            const stunden_seit_mahlzeit = (zeitpunkt - item.zeitpunkt) / (1000 * 60 * 60);
+            const fuellung = getMagenfuellung(item.typ, stunden_seit_mahlzeit);
+            max_fuellung = Math.max(max_fuellung, fuellung);
+          }
+        }
+      }
+      
+      return max_fuellung;
+    }
+    
+    /* ============================================
+       RESORPTION BERECHNEN (NEU Session 4)
+       ============================================ */
+    
+    // Resorptionszeit basierend auf Magenfüllung
+    function getResorptionszeit(magenfuellung_prozent) {
+      return RESORPTIONSZEIT_CONFIG.min_minuten + 
+             (magenfuellung_prozent * (RESORPTIONSZEIT_CONFIG.max_minuten - RESORPTIONSZEIT_CONFIG.min_minuten));
+    }
+    
+    // Linearer Resorptionsfaktor (0 bis 1)
+    function getResorptionFaktor(minutenSeitKonsum, resorptionszeit) {
+      if (minutenSeitKonsum >= resorptionszeit) {
+        return 1.0; // 100% aufgenommen
+      }
+      return minutenSeitKonsum / resorptionszeit; // Linear 0 bis 1
+    }
+    
+    // Resorptionseffizienz (weniger Aufnahme bei vollem Magen)
+    function getResorptionEffizienz(magenfuellung_prozent) {
+      // Bei 0% Füllung: 97.5% Effizienz
+      // Bei 100% Füllung: 75% Effizienz
+      return 0.975 - (magenfuellung_prozent * 0.225);
+    }
+    
+    /* ============================================
+       VOLLSTÄNDIGE PROMILLEBERECHNUNG (NEU Session 4)
+       ============================================ */
+    
+    function berechnePromille(zeitpunkt = Date.now()) {
+      let promille_gesamt = 0;
+      
+      for (let item of konsumListe) {
+        // Nur Getränke
+        if (item.typ === 'snack' || item.typ === 'mahlzeit') continue;
+        
+        // 1. Alkoholmenge
+        const alkohol_g = item.alkohol_g;
+        
+        // 2. Zeit seit Konsum in Minuten
+        const delta_t_min = (zeitpunkt - item.zeitpunkt) / (1000 * 60);
+        
+        // 3. Magenfüllung zum Zeitpunkt des Getränks ermitteln
+        const magenfuellung = berechneAktuelleMagenfuellung(item.zeitpunkt);
+        
+        // 4. Resorptionszeit basierend auf Magenfüllung
+        const resorptionszeit = getResorptionszeit(magenfuellung);
+        
+        // 5. Resorptionsfaktor (linear)
+        const resorption = getResorptionFaktor(delta_t_min, resorptionszeit);
+        
+        // 6. Resorptionseffizienz basierend auf Magenfüllung
+        const effizienz = getResorptionEffizienz(magenfuellung);
+        
+        // 7. Aufgenommener Alkohol
+        const alkohol_aufgenommen = alkohol_g * resorption * effizienz;
+        
+        // 8. Promille aus diesem Getränk (ohne Abbau)
+        const promille_roh = alkohol_aufgenommen / (userConfig.koerperwasser_L * 0.8);
+        
+        // 9. Abbau seit Konsum
+        // FIX: Abbau erst wenn mindestens 10% resorbiert sind
+        // Verhindert negativen Promillewert bei sehr langsamer Resorption (voller Magen)
+        let abbau = 0;
+        if (resorption > 0.10) {
+          const zeit_fuer_abbau_h = Math.max(0, delta_t_min) / 60;
+          abbau = userConfig.abbaurate * zeit_fuer_abbau_h;
+        }
+        
+        // 10. Netto-Promille (kann nicht negativ werden)
+        const promille_netto = Math.max(0, promille_roh - abbau);
+        
+        promille_gesamt += promille_netto;
+      }
+      
+      return promille_gesamt;
+    }
+    
+    /* ============================================
+       UI UPDATE FUNKTIONEN
+       ============================================ */
+    
+    function updatePromilleAnzeige() {
+      // Prüfen ob Config vorhanden
+      if (!userConfig.koerperwasser_L) {
+        return;
+      }
+      
+      // NEU Session 4: Nutze vollständige Berechnung
+      const promille = berechnePromille();
+      
+      // Wert anzeigen
+      document.querySelector('.promille-value').textContent = 
+        promille.toFixed(2) + '‰';
+      
+      // Smiley aktualisieren
+      updateSmiley(promille);
+    }
+    
+    function updateSmiley(promille) {
+      const smiley = PROMILLE_SMILEYS.find(s => promille <= s.max);
+      document.querySelector('.promille-emoji').textContent = smiley.emoji;
+    }
+    
+    /* ============================================
+       GETRÄNKE HINZUFÜGEN
+       ============================================ */
+    
+    function addGetraenk(typ) {
+      // Prüfen ob Config vorhanden
+      if (!userConfig.koerperwasser_L) {
+        alert('Bitte zuerst Konfiguration ausfüllen und anwenden!');
+        return;
+      }
+      
+      const config = GETRAENKE_CONFIG[typ];
+      
+      const getraenk = {
+        id: Date.now().toString(),
+        typ: typ,
+        zeitpunkt: Date.now(),
+        menge_ml: config.menge_ml,
+        alkohol_prozent: config.alkohol_prozent,
+        alkohol_g: config.menge_ml * config.alkohol_prozent * 0.8,
+        trinkdauer_min: config.trinkdauer_min
+      };
+      
+      konsumListe.push(getraenk);
+      saveToStorage();
+      updatePromilleAnzeige();
+      
+      console.log('🍺 Getränk hinzugefügt:', {
+        typ: typ,
+        alkohol_g: getraenk.alkohol_g.toFixed(1) + 'g',
+        magenfuellung: (berechneAktuelleMagenfuellung(Date.now()) * 100).toFixed(0) + '%',
+        zeitpunkt: new Date(getraenk.zeitpunkt).toLocaleTimeString('de-DE')
+      });
+    }
+    
+    /* ============================================
+       MAHLZEITEN HINZUFÜGEN
+       ============================================ */
+    
+    function addMahlzeit(typ) {
+      // Prüfen ob Config vorhanden
+      if (!userConfig.koerperwasser_L) {
+        alert('Bitte zuerst Konfiguration ausfüllen und anwenden!');
+        return;
+      }
+      
+      const mahlzeit = {
+        id: Date.now().toString(),
+        typ: typ,
+        zeitpunkt: Date.now(),
+        startfuellung: typ === 'snack' ? 0.30 : 0.60
+      };
+      
+      konsumListe.push(mahlzeit);
+      saveToStorage();
+      
+      console.log('🍽️ Mahlzeit hinzugefügt:', {
+        typ: typ,
+        startfuellung: (mahlzeit.startfuellung * 100) + '%',
+        zeitpunkt: new Date(mahlzeit.zeitpunkt).toLocaleTimeString('de-DE')
+      });
+      
+      // Promilleanzeige wird sich beim nächsten Auto-Update anpassen
+    }
+    
+    /* ============================================
+       AUTO-UPDATE
+       ============================================ */
+    
+    function startAutoUpdate() {
+      if (updateInterval) {
+        clearInterval(updateInterval);
+      }
+      
+      updateInterval = setInterval(() => {
+        updatePromilleAnzeige();
+        console.log('🔄 Auto-Update: Promillewert aktualisiert');
+      }, 60000); // 60 Sekunden
+    }
+    
+    function stopAutoUpdate() {
+      if (updateInterval) {
+        clearInterval(updateInterval);
+        updateInterval = null;
+      }
+    }
+    
+    /* ============================================
+       UI FUNKTIONEN
+       ============================================ */
+    
+    // Konfiguration anwenden
+    function applyConfig() {
+      // Validierung
+      const geschlecht = document.getElementById('geschlecht').value;
+      const alter = parseInt(document.getElementById('alter').value);
+      const groesse = parseInt(document.getElementById('groesse').value);
+      const gewicht = parseFloat(document.getElementById('gewicht').value);
+      const koerperbau = document.getElementById('koerperbau').value;
+      const trinkgewohnheiten = document.getElementById('trinkgewohnheiten').value;
+      const leber = document.getElementById('leber').value;
+      const letzte_mahlzeit = document.getElementById('letzte_mahlzeit').value;
+      
+      if (!geschlecht || !alter || !groesse || !gewicht || !koerperbau || 
+          !trinkgewohnheiten || !leber || !letzte_mahlzeit) {
+        alert('Bitte fülle alle Felder aus!');
+        return;
+      }
+      
+      // Werte speichern
+      userConfig.geschlecht = geschlecht;
+      userConfig.alter = alter;
+      userConfig.groesse = groesse;
+      userConfig.gewicht = gewicht;
+      userConfig.koerperbau = koerperbau;
+      userConfig.trinkgewohnheiten = trinkgewohnheiten;
+      userConfig.leber_gesundheit = leber;
+      userConfig.letzte_mahlzeit = letzte_mahlzeit;
+      userConfig.config_timestamp = Date.now(); // NEU: Für initiale Magenfüllung
+      
+      // Berechnete Werte
+      userConfig.koerperwasser_L = berechneKoerperwasser(
+        geschlecht, alter, groesse, gewicht
+      );
+      
+      userConfig.r_wert = berechneRWert(
+        geschlecht, alter, koerperbau
+      );
+      
+      userConfig.abbaurate = berechneAbbaurate(
+        geschlecht, trinkgewohnheiten, alter, leber
+      );
+      
+      // In localStorage speichern
+      saveToStorage();
+      
+      // Konfigurationsbereich einklappen
+      document.getElementById('config-section').classList.remove('open');
+      
+      // Promilleanzeige aktualisieren
+      updatePromilleAnzeige();
+      
+      // Auto-Update starten
+      startAutoUpdate();
+      
+      // Debug-Ausgabe
+      const magenfuellung = berechneAktuelleMagenfuellung(Date.now());
+      console.log('✅ Konfiguration gespeichert:', {
+        koerperwasser: userConfig.koerperwasser_L.toFixed(2) + ' L',
+        r_wert: userConfig.r_wert.toFixed(3),
+        abbaurate: userConfig.abbaurate.toFixed(3) + ' ‰/h',
+        magenfuellung: (magenfuellung * 100).toFixed(0) + '%'
+      });
+      
+      // Erfolgs-Feedback
+      alert('Konfiguration erfolgreich gespeichert!\n\n' +
+            'Körperwasser: ' + userConfig.koerperwasser_L.toFixed(2) + ' L\n' +
+            'R-Wert: ' + userConfig.r_wert.toFixed(3) + '\n' +
+            'Abbaurate: ' + userConfig.abbaurate.toFixed(3) + ' ‰/h\n' +
+            'Magenfüllung: ' + (magenfuellung * 100).toFixed(0) + '%');
+    }
+    
+    // Formularfelder befüllen
+    function fillFormFields(config) {
+      if (!config) return;
+      
+      document.getElementById('geschlecht').value = config.geschlecht || '';
+      document.getElementById('alter').value = config.alter || '';
+      document.getElementById('groesse').value = config.groesse || '';
+      document.getElementById('gewicht').value = config.gewicht || '';
+      document.getElementById('koerperbau').value = config.koerperbau || '';
+      document.getElementById('trinkgewohnheiten').value = config.trinkgewohnheiten || '';
+      document.getElementById('leber').value = config.leber_gesundheit || '';
+      document.getElementById('letzte_mahlzeit').value = config.letzte_mahlzeit || '';
+    }
+    
+    /* ============================================
+       LOCALSTORAGE
+       ============================================ */
+    
+    function saveToStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.CONFIG, JSON.stringify(userConfig));
+        localStorage.setItem(STORAGE_KEYS.KONSUM, JSON.stringify(konsumListe));
+        localStorage.setItem(STORAGE_KEYS.VERSION, '1.0');
+        console.log('💾 Daten gespeichert');
+      } catch (e) {
+        console.error('❌ Fehler beim Speichern:', e);
+        alert('Fehler beim Speichern der Daten. Bitte prüfe die Browser-Einstellungen.');
+      }
+    }
+    
+    function loadFromStorage() {
+      try {
+        const configStr = localStorage.getItem(STORAGE_KEYS.CONFIG);
+        const konsumStr = localStorage.getItem(STORAGE_KEYS.KONSUM);
+        
+        if (configStr) {
+          userConfig = JSON.parse(configStr);
+          fillFormFields(userConfig);
+          document.getElementById('config-section').classList.remove('open');
+          console.log('📂 Konfiguration geladen');
+        } else {
+          document.getElementById('config-section').classList.add('open');
+          console.log('🆕 Erste Nutzung - Config-Bereich geöffnet');
+        }
+        
+        if (konsumStr) {
+          konsumListe = JSON.parse(konsumStr);
+          console.log('📂 Konsumliste geladen:', konsumListe.length, 'Einträge');
+        }
+      } catch (e) {
+        console.error('❌ Fehler beim Laden:', e);
+      }
+    }
+    
+    function clearStorage() {
+      if (confirm('Wirklich alle Daten löschen?\n\nDies kann nicht rückgängig gemacht werden!')) {
+        localStorage.clear();
+        console.log('🗑️ Alle Daten gelöscht');
+        stopAutoUpdate();
+        location.reload();
+      }
+    }
+    
+    /* ============================================
+       INITIALISIERUNG
+       ============================================ */
+    
+    document.addEventListener('DOMContentLoaded', () => {
+      console.log('🍺 Pilsettenkönig - Session 4 geladen (Dynamische Resorption)');
+      
+      // Daten aus localStorage laden
+      loadFromStorage();
+      
+      // Promilleanzeige initial aktualisieren
+      if (userConfig.koerperwasser_L) {
+        updatePromilleAnzeige();
+        startAutoUpdate();
+      }
+      
+      // Collapsible Toggle
+      document.querySelectorAll('.section-header').forEach(header => {
+        header.addEventListener('click', () => {
+          header.parentElement.classList.toggle('open');
+        });
+      });
+      
+      // Info-Button Toggle
+      document.querySelectorAll('.info-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          const infoId = btn.getAttribute('data-info');
+          const infoText = document.getElementById(infoId);
+          infoText.classList.toggle('show');
+          
+          document.querySelectorAll('.info-text').forEach(info => {
+            if (info.id !== infoId) {
+              info.classList.remove('show');
+            }
+          });
+        });
+      });
+      
+      // Event Listener
+      document.getElementById('apply-config').addEventListener('click', applyConfig);
+      document.getElementById('reset-btn').addEventListener('click', clearStorage);
+      
+      document.querySelectorAll('.drink-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          addGetraenk(e.target.dataset.type);
+        });
+      });
+      
+      document.querySelectorAll('.meal-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          addMahlzeit(e.target.dataset.type);
+        });
+      });
+      
+      window.addEventListener('beforeunload', stopAutoUpdate);
+      
+      console.log('✅ Session 4 - Alle Funktionen initialisiert');
+      console.log('📊 Neue Features: Dynamische Magenfüllung, verzögerte Resorption, realistische Promillewerte');
+    });
+  </script>
+</body>
+</html>
