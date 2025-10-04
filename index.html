@@ -43,6 +43,47 @@
     }
 
     /* ============================================
+       TOAST-SYSTEM (NEU Session 6)
+       ============================================ */
+    #toast-container {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 9999;
+    }
+
+    .toast {
+      background: #333;
+      color: white;
+      padding: 15px 20px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      animation: slideIn 0.3s ease-out, fadeOut 0.3s ease-in 1.7s;
+      min-width: 200px;
+    }
+
+    @keyframes slideIn {
+      from {
+        transform: translateX(400px);
+        opacity: 0;
+      }
+      to {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+
+    @keyframes fadeOut {
+      from {
+        opacity: 1;
+      }
+      to {
+        opacity: 0;
+      }
+    }
+
+    /* ============================================
        COLLAPSIBLE SECTIONS
        ============================================ */
     .collapsible {
@@ -65,6 +106,7 @@
       color: #1976D2;
       display: flex;
       align-items: center;
+      gap: 10px;
       transition: background 0.2s;
       user-select: none;
     }
@@ -73,15 +115,14 @@
       background: #bbdefb;
     }
 
-    .section-header::before {
-      content: '⊕';
-      margin-right: 10px;
-      font-size: 20px;
+    /* NEU Session 6: ▼/▲ statt ⊕ */
+    .section-header .toggle-icon {
+      font-size: 16px;
       transition: transform 0.3s;
     }
 
-    .collapsible.open .section-header::before {
-      transform: rotate(45deg);
+    .collapsible.open .section-header .toggle-icon {
+      transform: rotate(180deg);
     }
 
     .section-content {
@@ -112,51 +153,50 @@
       color: #555;
     }
 
-    .info-btn {
+    /* NEU Session 6: Hover-Tooltip statt Click-Toggle */
+    .info-icon {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 20px;
-      height: 20px;
-      min-width: 20px;
-      min-height: 20px;
-      padding: 0;
-      margin: 0;
-      font-size: 14px;
-      background: #2196F3;
-      color: white;
-      border-radius: 50%;
+      width: 18px;
+      height: 18px;
+      font-size: 12px;
+      color: #666;
       cursor: help;
-      border: none;
-      box-shadow: none;
+      position: relative;
+      font-style: normal;
+      user-select: none;
     }
 
-    .info-btn:hover {
-      background: #1976D2;
-      transform: none;
-      box-shadow: none;
+    .info-icon::after {
+      content: attr(data-tooltip);
+      position: absolute;
+      bottom: 100%;
+      left: 50%;
+      transform: translateX(-50%) translateY(-8px);
+      background: #333;
+      color: white;
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 13px;
+      white-space: normal;
+      width: 250px;
+      text-align: left;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+      z-index: 1000;
+      line-height: 1.4;
+      font-weight: normal;
     }
 
-    .info-text {
-      display: none;
-      background: #e3f2fd;
-      border-left: 3px solid #2196F3;
-      padding: 10px;
-      margin-top: 5px;
-      margin-bottom: 10px;
-      font-size: 14px;
-      line-height: 1.5;
-      color: #555;
-      border-radius: 4px;
-    }
-
-    .info-text.show {
-      display: block;
+    .info-icon:hover::after {
+      opacity: 1;
     }
 
     input[type="number"],
+    input[type="checkbox"],
     select {
-      width: 100%;
       padding: 12px;
       border: 2px solid #e0e0e0;
       border-radius: 8px;
@@ -165,79 +205,244 @@
       transition: border-color 0.2s;
     }
 
+    input[type="number"],
+    select {
+      width: 100%;
+    }
+
+    input[type="checkbox"] {
+      width: auto;
+      margin-right: 8px;
+    }
+
     input[type="number"]:focus,
     select:focus {
       outline: none;
       border-color: #2196F3;
     }
 
-    /* ============================================
-       GETRÄNKE-FEEDBACK (NEU Session 5)
-       ============================================ */
-    #getraenke-feedback {
-      background: white;
-      border-radius: 12px;
+    /* NEU Session 6: Disclaimer-Box */
+    .disclaimer-box {
+      background: #fff3cd;
+      border: 2px solid #ffc107;
+      border-radius: 8px;
+      padding: 15px;
       margin-bottom: 20px;
-      padding: 15px 20px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-      min-height: 60px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 15px;
-      flex-wrap: wrap;
     }
 
-    .active-drink {
-      font-size: 36px;
-      animation: drinkPop 0.3s ease-out;
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 5px;
+    .disclaimer-box h3 {
+      color: #856404;
+      margin-top: 0;
+      margin-bottom: 10px;
+      font-size: 16px;
     }
 
-    .active-drink-time {
-      font-size: 12px;
-      color: #666;
-      font-weight: 500;
+    .disclaimer-box p {
+      margin-bottom: 10px;
+      color: #856404;
+      font-size: 14px;
     }
 
-    @keyframes drinkPop {
-      0% {
-        transform: scale(0);
-        opacity: 0;
-      }
-      50% {
-        transform: scale(1.2);
-      }
-      100% {
-        transform: scale(1);
-        opacity: 1;
-      }
+    .disclaimer-box label {
+      color: #856404;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 10px;
     }
 
     /* ============================================
-       PROMILLEANZEIGE
+       PROMILLEANZEIGE (KOMPAKT Session 6)
        ============================================ */
     #promille-display {
       text-align: center;
-      padding: 50px 20px;
+      padding: 20px;
       background: white;
       border-radius: 12px;
       margin: 20px 0;
       box-shadow: 0 2px 8px rgba(0,0,0,0.1);
     }
 
-    .promille-value {
-      font-size: 72px;
-      font-weight: bold;
-      color: #333;
+    .promille-header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
       margin-bottom: 10px;
     }
 
+    .promille-value {
+      font-size: 64px;
+      font-weight: bold;
+      color: #333;
+      transition: color 0.3s;
+    }
+
+    /* NEU Session 6: Grenzwert-Farben */
+    .promille-value.ok { color: #4CAF50; }
+    .promille-value.fahrverbot { color: #FF9800; }
+    .promille-value.strafbar { color: #f44336; }
+    .promille-value.kritisch { 
+      color: #d32f2f;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.7; }
+    }
+
+    .info-button {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #2196F3;
+      color: white;
+      border: none;
+      font-size: 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    }
+
+    .info-button:hover {
+      background: #1976D2;
+      transform: scale(1.1);
+    }
+
     .promille-emoji {
-      font-size: 56px;
+      font-size: 48px;
+    }
+
+    /* NEU: Warnung kompakt */
+    .promille-warning {
+      font-size: 16px;
+      font-weight: bold;
+      margin-top: 8px;
+      padding: 6px 12px;
+      border-radius: 6px;
+      display: inline-block;
+    }
+
+    .promille-warning.warn { 
+      background: #fff3cd;
+      color: #856404;
+    }
+
+    .promille-warning.danger { 
+      background: #f8d7da;
+      color: #721c24;
+    }
+
+    .promille-warning.critical {
+      background: #d32f2f;
+      color: white;
+    }
+
+    /* NEU: Info-Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 9999;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.5);
+      animation: fadeIn 0.2s;
+    }
+
+    .modal.show {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-content {
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      max-width: 500px;
+      width: 90%;
+      max-height: 80vh;
+      overflow-y: auto;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+      animation: slideUp 0.3s;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(50px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      padding-bottom: 15px;
+      border-bottom: 2px solid #e0e0e0;
+    }
+
+    .modal-header h2 {
+      margin: 0;
+      color: #1976D2;
+    }
+
+    .modal-close {
+      background: none;
+      border: none;
+      font-size: 28px;
+      cursor: pointer;
+      color: #666;
+      padding: 0;
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+    }
+
+    .modal-close:hover {
+      background: #f5f5f5;
+      color: #333;
+    }
+
+    .info-section {
+      margin-bottom: 20px;
+      padding: 15px;
+      background: #e3f2fd;
+      border-radius: 8px;
+    }
+
+    .info-section h3 {
+      margin-top: 0;
+      margin-bottom: 10px;
+      color: #1976D2;
+      font-size: 16px;
+    }
+
+    .info-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 8px 0;
+      font-size: 15px;
+    }
+
+    .info-row .icon {
+      font-size: 18px;
+    }
+
+    .info-row strong {
+      color: #1976D2;
     }
 
     /* ============================================
@@ -256,9 +461,11 @@
       transition: all 0.2s;
       font-family: inherit;
       box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      position: relative;
+      overflow: hidden;
     }
 
-    button:hover {
+    button:hover:not(:disabled) {
       transform: translateY(-2px);
       box-shadow: 0 4px 8px rgba(0,0,0,0.15);
     }
@@ -266,6 +473,30 @@
     button:active {
       transform: translateY(0);
       box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* NEU: Fortschrittsbalken auf Button */
+    .button-progress {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      height: 4px;
+      background: rgba(255,255,255,0.8);
+      transition: width 1s linear;
+      pointer-events: none;
+    }
+
+    .drink-btn .button-progress {
+      background: rgba(255,255,255,0.9);
+    }
+
+    .meal-btn .button-progress {
+      background: rgba(255,255,255,0.9);
     }
 
     #apply-config {
@@ -276,7 +507,7 @@
       margin-top: 10px;
     }
 
-    #apply-config:hover {
+    #apply-config:hover:not(:disabled) {
       background: #1976D2;
     }
 
@@ -311,6 +542,20 @@
       box-shadow: 0 2px 8px rgba(0,0,0,0.1);
     }
 
+    .button-hint {
+      text-align: center;
+      font-size: 14px;
+      color: #666;
+      margin-bottom: 15px;
+      padding: 8px;
+      background: #f5f5f5;
+      border-radius: 6px;
+    }
+
+    .button-hint .icon {
+      margin-right: 5px;
+    }
+
     .button-row {
       display: flex;
       gap: 10px;
@@ -318,26 +563,46 @@
     }
 
     /* ============================================
-       FOOTER (NEU Session 5 - Zwei Reset-Buttons)
+       FOOTER (MINIMIERT Session 6)
        ============================================ */
     footer {
-      background: white;
-      padding: 20px;
-      border-radius: 12px;
-      margin-top: 20px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      text-align: center;
+      padding: 15px;
+      font-size: 12px;
+      color: #999;
+    }
+
+    footer a {
+      color: #2196F3;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* Reset-Buttons jetzt in Config */
+    .reset-section {
+      margin-top: 30px;
+      padding-top: 20px;
+      border-top: 2px solid #e0e0e0;
+    }
+
+    .reset-section h3 {
+      color: #f44336;
+      margin-bottom: 15px;
     }
 
     .reset-buttons {
       display: flex;
       gap: 10px;
-      margin-bottom: 20px;
     }
 
     #reset-pegel-btn {
       background: #FF9800;
       color: white;
       flex: 1;
+      margin: 0;
     }
 
     #reset-pegel-btn:hover {
@@ -348,39 +613,11 @@
       background: #f44336;
       color: white;
       flex: 1;
+      margin: 0;
     }
 
     #reset-alles-btn:hover {
       background: #d32f2f;
-    }
-
-    .disclaimer {
-      background: #fff3cd;
-      border: 2px solid #ffc107;
-      border-radius: 8px;
-      padding: 15px;
-      margin-top: 20px;
-    }
-
-    .disclaimer h3 {
-      color: #856404;
-      margin-top: 0;
-      margin-bottom: 10px;
-      font-size: 18px;
-    }
-
-    .disclaimer p {
-      margin-bottom: 10px;
-      color: #856404;
-      font-size: 14px;
-    }
-
-    .disclaimer p:last-child {
-      margin-bottom: 0;
-    }
-
-    .disclaimer strong {
-      color: #d32f2f;
     }
 
     /* ============================================
@@ -396,11 +633,11 @@
       }
 
       .promille-value {
-        font-size: 60px;
+        font-size: 56px;
       }
 
       .promille-emoji {
-        font-size: 48px;
+        font-size: 42px;
       }
 
       .button-row {
@@ -420,6 +657,27 @@
       button {
         min-height: 44px;
       }
+
+      .info-icon::after {
+        width: 200px;
+        font-size: 12px;
+      }
+
+      #toast-container {
+        right: 10px;
+        left: 10px;
+      }
+
+      .modal-content {
+        padding: 20px;
+        width: 95%;
+      }
+
+      .info-button {
+        width: 36px;
+        height: 36px;
+        font-size: 18px;
+      }
     }
 
     @media (max-width: 320px) {
@@ -428,45 +686,45 @@
       }
 
       .promille-emoji {
-        font-size: 40px;
+        font-size: 36px;
       }
-    }
-
-    /* ============================================
-       UTILITY
-       ============================================ */
-    .text-center {
-      text-align: center;
-    }
-
-    .mt-20 {
-      margin-top: 20px;
     }
   </style>
 </head>
 <body>
-  <!-- Haupt-Container -->
   <div id="app">
     <h1>🍺 Pilsettenkönig</h1>
+
+    <!-- Toast-Container (NEU Session 6) -->
+    <div id="toast-container"></div>
 
     <!-- ============================================
          KONFIGURATIONSBEREICH
          ============================================ -->
     <section id="config-section" class="collapsible open">
       <button class="section-header" type="button">
-        Konfiguration
+        <span>⚙️ Einstellungen</span>
+        <span class="toggle-icon">▼</span>
       </button>
       <div class="section-content">
         
+        <!-- NEU Session 6: Disclaimer-Box mit Checkbox -->
+        <div class="disclaimer-box">
+          <h3>⚠️ Wichtiger Haftungsausschluss</h3>
+          <p>Diese App dient nur zu Informationszwecken. Berechnungen sind Schätzungen (±20-30% Abweichung).</p>
+          <p><strong>Fahren Sie NIEMALS mit Alkohol!</strong> Deutschland: 0,5‰ Grenze (0,0‰ Probezeit).</p>
+          <label>
+            <input type="checkbox" id="disclaimer-accepted">
+            Ich habe den Haftungsausschluss gelesen und verstanden
+          </label>
+        </div>
+
         <!-- Feld 1: Geschlecht -->
         <div class="form-group">
           <label for="geschlecht">
             Biologisches Geschlecht
-            <button type="button" class="info-btn" data-info="info-geschlecht">ℹ️</button>
+            <span class="info-icon" data-tooltip="Männer haben durchschnittlich mehr Körperwasser als Frauen und bauen Alkohol etwas schneller ab.">ℹ️</span>
           </label>
-          <div id="info-geschlecht" class="info-text">
-            Männer haben durchschnittlich mehr Körperwasser als Frauen und bauen Alkohol etwas schneller ab.
-          </div>
           <select id="geschlecht">
             <option value="">Bitte wählen...</option>
             <option value="maennlich">Männlich</option>
@@ -478,11 +736,8 @@
         <div class="form-group">
           <label for="alter">
             Alter (Jahre)
-            <button type="button" class="info-btn" data-info="info-alter">ℹ️</button>
+            <span class="info-icon" data-tooltip="Mit zunehmendem Alter sinkt der Körperwasseranteil und die Leber arbeitet etwas langsamer.">ℹ️</span>
           </label>
-          <div id="info-alter" class="info-text">
-            Mit zunehmendem Alter sinkt der Körperwasseranteil und die Leber arbeitet etwas langsamer.
-          </div>
           <input type="number" id="alter" min="18" max="99" placeholder="z.B. 30">
         </div>
 
@@ -490,11 +745,8 @@
         <div class="form-group">
           <label for="groesse">
             Körpergröße (cm)
-            <button type="button" class="info-btn" data-info="info-groesse">ℹ️</button>
+            <span class="info-icon" data-tooltip="Größere Menschen haben mehr Körperwasser, wodurch sich der Alkohol stärker verdünnt.">ℹ️</span>
           </label>
-          <div id="info-groesse" class="info-text">
-            Größere Menschen haben mehr Körperwasser, wodurch sich der Alkohol stärker verdünnt.
-          </div>
           <input type="number" id="groesse" min="140" max="220" placeholder="z.B. 180">
         </div>
 
@@ -502,11 +754,8 @@
         <div class="form-group">
           <label for="gewicht">
             Körpergewicht (kg)
-            <button type="button" class="info-btn" data-info="info-gewicht">ℹ️</button>
+            <span class="info-icon" data-tooltip="Je mehr du wiegst, desto mehr Körperwasser hast du und desto niedriger steigt dein Promillewert.">ℹ️</span>
           </label>
-          <div id="info-gewicht" class="info-text">
-            Je mehr du wiegst, desto mehr Körperwasser hast du und desto niedriger steigt dein Promillewert.
-          </div>
           <input type="number" id="gewicht" min="40" max="200" step="0.1" placeholder="z.B. 80">
         </div>
 
@@ -514,11 +763,8 @@
         <div class="form-group">
           <label for="koerperbau">
             Körperbau
-            <button type="button" class="info-btn" data-info="info-koerperbau">ℹ️</button>
+            <span class="info-icon" data-tooltip="Muskeln enthalten mehr Wasser als Fett. Muskulöse Menschen vertragen daher bei gleichem Gewicht etwas mehr.">ℹ️</span>
           </label>
-          <div id="info-koerperbau" class="info-text">
-            Muskeln enthalten mehr Wasser als Fett. Muskulöse Menschen vertragen daher bei gleichem Gewicht etwas mehr.
-          </div>
           <select id="koerperbau">
             <option value="">Bitte wählen...</option>
             <option value="sehr_duenn">Sehr dünn/untergewichtig</option>
@@ -536,11 +782,8 @@
         <div class="form-group">
           <label for="trinkgewohnheiten">
             Trinkgewohnheiten
-            <button type="button" class="info-btn" data-info="info-trinkgewohnheiten">ℹ️</button>
+            <span class="info-icon" data-tooltip="Regelmäßiges Trinken trainiert deine Leber: Sie produziert mehr Enzyme zum Alkoholabbau. Wie oft du trinkst ist wichtiger als die Menge!">ℹ️</span>
           </label>
-          <div id="info-trinkgewohnheiten" class="info-text">
-            Regelmäßiges Trinken trainiert deine Leber: Sie produziert mehr Enzyme zum Alkoholabbau. Wie oft du trinkst ist wichtiger als die Menge! Als Richtwert gilt: mind. 1-2 Bier/Wein/Schnaps pro Trinkgelegenheit.
-          </div>
           <select id="trinkgewohnheiten">
             <option value="">Bitte wählen...</option>
             <option value="abstinent">Abstinent/Sehr selten (&lt;1x pro Monat)</option>
@@ -556,11 +799,8 @@
         <div class="form-group">
           <label for="leber">
             Leber-Gesundheit
-            <button type="button" class="info-btn" data-info="info-leber">ℹ️</button>
+            <span class="info-icon" data-tooltip="Die Leber baut Alkohol ab. Bei Lebererkrankungen funktioniert das langsamer.">ℹ️</span>
           </label>
-          <div id="info-leber" class="info-text">
-            Die Leber baut Alkohol ab. Bei Lebererkrankungen funktioniert das langsamer.
-          </div>
           <select id="leber">
             <option value="">Bitte wählen...</option>
             <option value="gesund">Gesund</option>
@@ -574,11 +814,8 @@
         <div class="form-group">
           <label for="letzte_mahlzeit">
             Wann hast du zuletzt gegessen?
-            <button type="button" class="info-btn" data-info="info-mahlzeit">ℹ️</button>
+            <span class="info-icon" data-tooltip="Essen im Magen verzögert die Alkoholaufnahme ins Blut. Auf nüchternen Magen steigt der Promillewert schneller.">ℹ️</span>
           </label>
-          <div id="info-mahlzeit" class="info-text">
-            Essen im Magen verzögert die Alkoholaufnahme ins Blut. Auf nüchternen Magen steigt der Promillewert schneller.
-          </div>
           <select id="letzte_mahlzeit">
             <option value="">Bitte wählen...</option>
             <option value="nuechtern">Nüchtern (mehr als 4 Stunden her)</option>
@@ -589,72 +826,126 @@
           </select>
         </div>
 
-        <button id="apply-config">Anwenden</button>
+        <button id="apply-config" disabled>Anwenden</button>
+
+        <!-- NEU: Reset-Buttons in Config -->
+        <div class="reset-section">
+          <h3>🗑️ Daten zurücksetzen</h3>
+          <div class="reset-buttons">
+            <button id="reset-pegel-btn">Pegel zurücksetzen</button>
+            <button id="reset-alles-btn">Alles zurücksetzen</button>
+          </div>
+        </div>
       </div>
     </section>
 
     <!-- ============================================
-         GETRÄNKE-FEEDBACK (NEU Session 5)
-         ============================================ -->
-    <section id="getraenke-feedback">
-      <!-- Wird dynamisch gefüllt -->
-    </section>
-
-    <!-- ============================================
-         PROMILLEANZEIGE
+         PROMILLEANZEIGE (KOMPAKT Session 6)
          ============================================ -->
     <section id="promille-display">
-      <div class="promille-value">0,00‰</div>
+      <div class="promille-header">
+        <div class="promille-value ok">0,00‰</div>
+        <button class="info-button" onclick="openInfoModal()">ℹ️</button>
+      </div>
       <div class="promille-emoji">😊</div>
+      <div class="promille-warning"></div>
     </section>
+
+    <!-- Info-Modal (NEU) -->
+    <div id="info-modal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>📊 Pegel-Informationen</h2>
+          <button class="modal-close" onclick="closeInfoModal()">×</button>
+        </div>
+
+        <!-- Zeit bis nüchtern -->
+        <div class="info-section" id="nuechtern-section" style="display: none;">
+          <h3>⏱️ Zeitangaben</h3>
+          <div class="info-row">
+            <span class="icon">🕐</span>
+            <span>Nüchtern (0,0‰) um: <strong id="nuechtern-zeit">--:--</strong> Uhr</span>
+          </div>
+          <div class="info-row">
+            <span class="icon">⏱️</span>
+            <span>Noch <strong id="nuechtern-countdown">--</strong></span>
+          </div>
+          <div class="info-row">
+            <span class="icon">🚗</span>
+            <span>Fahrfähig (0,5‰) um: <strong id="fahrfaehig-zeit">--:--</strong> Uhr</span>
+          </div>
+          <div class="info-row">
+            <span class="icon">⏱️</span>
+            <span>Noch <strong id="fahrfaehig-countdown">--</strong></span>
+          </div>
+        </div>
+
+        <!-- Haftungsausschluss -->
+        <div class="info-section" style="background: #fff3cd; border: 2px solid #ffc107;">
+          <h3 style="color: #856404;">⚠️ Haftungsausschluss</h3>
+          <p style="margin: 8px 0; color: #856404; font-size: 14px;">
+            Diese App dient nur zu Informationszwecken. Berechnungen sind Schätzungen (±20-30% Abweichung).
+          </p>
+          <p style="margin: 8px 0; color: #856404; font-size: 14px;">
+            <strong style="color: #d32f2f;">NIEMALS mit Alkohol fahren!</strong> Deutschland: 0,5‰ Grenze (0,0‰ Probezeit).
+          </p>
+          <p style="margin: 8px 0; color: #856404; font-size: 14px;">
+            Rechtlich relevante Werte nur durch Atemalkoholtest oder Blutprobe.
+          </p>
+        </div>
+      </div>
+    </div>
 
     <!-- ============================================
          GETRÄNKE/MAHLZEITEN BUTTONS
          ============================================ -->
     <section id="action-buttons">
-      <div class="button-row">
-        <button class="drink-btn" data-type="bier">+1 Bier (0,5l)</button>
-        <button class="drink-btn" data-type="sekt">+1 Sekt (0,33l)</button>
-        <button class="drink-btn" data-type="schnaps">+1 Schnaps (4cl)</button>
+      <div class="button-hint">
+        <span class="icon">💡</span>
+        <span>Tipp: Klicke beim ersten Schluck</span>
       </div>
       <div class="button-row">
-        <button class="meal-btn" data-type="snack">+1 Snack</button>
-        <button class="meal-btn" data-type="mahlzeit">+1 Mahlzeit</button>
+        <button class="drink-btn" data-type="bier">
+          Trinke: Bier (0,5l)
+          <div class="button-progress" style="width: 0"></div>
+        </button>
+        <button class="drink-btn" data-type="sekt">
+          Trinke: Sekt (0,33l)
+          <div class="button-progress" style="width: 0"></div>
+        </button>
+        <button class="drink-btn" data-type="schnaps">
+          Trinke: Schnaps (4cl)
+          <div class="button-progress" style="width: 0"></div>
+        </button>
+      </div>
+      <div class="button-row">
+        <button class="meal-btn" data-type="snack">
+          Snack
+        </button>
+        <button class="meal-btn" data-type="mahlzeit">
+          Mahlzeit
+        </button>
       </div>
     </section>
 
     <!-- ============================================
-         FOOTER (NEU Session 5 - Zwei Reset-Buttons)
+         FOOTER (MINIMAL)
          ============================================ -->
     <footer>
-      <div class="reset-buttons">
-        <button id="reset-pegel-btn">Pegel zurücksetzen</button>
-        <button id="reset-alles-btn">Alles zurücksetzen</button>
-      </div>
-
-      <div class="disclaimer">
-        <h3>⚠️ Haftungsausschluss</h3>
-        <p>Diese App dient ausschließlich zu Informationszwecken. Die berechneten Promillewerte sind Schätzungen und können um ±20-30% von den tatsächlichen Werten abweichen.</p>
-        <p><strong>Fahren Sie NIEMALS mit Alkohol im Blut!</strong> In Deutschland gilt eine Promillegrenze von 0,5‰ (0,0‰ in der Probezeit).</p>
-        <p>Die App berücksichtigt nicht alle individuellen Faktoren (Medikamente, Krankheiten, genetische Unterschiede). Bei Unsicherheit konsultieren Sie einen Arzt.</p>
-        <p>Rechtlich relevante Werte können nur durch Atemalkoholtest oder Blutprobe bestimmt werden.</p>
-      </div>
+      <p>🍺 Pilsettenkönig v2.0 | <a href="#" onclick="openInfoModal(); return false;">Infos & Haftungsausschluss</a></p>
     </footer>
   </div>
 
   <script>
     /* ============================================
-       KONFIGURATION - PARAMETER
+       KONFIGURATION
        ============================================ */
     
     const CONFIG = {
-      // R-Wert Basis nach Geschlecht
       R_BASIS: {
         maennlich: 0.68,
         weiblich: 0.55
       },
-      
-      // Körperbau-Modifikatoren
       KOERPERBAU_MOD: {
         sehr_duenn: -0.06,
         schlank: -0.03,
@@ -665,8 +956,6 @@
         uebergewichtig: -0.05,
         stark_uebergewichtig: -0.08
       },
-      
-      // Alters-Reduktion für R-Wert
       ALTER_REDUKTION: {
         '18-30': 0.00,
         '31-40': 0.02,
@@ -675,8 +964,6 @@
         '61-70': 0.12,
         '71+': 0.15
       },
-      
-      // Abbaurate Basis nach Geschlecht und Trinkgewohnheiten
       ABBAURATE_BASIS: {
         maennlich: {
           abstinent: 0.10,
@@ -695,8 +982,6 @@
           stark: 0.17
         }
       },
-      
-      // Alters-Modifikator für Abbaurate
       ALTER_MOD_ABBAU: {
         '18-40': 1.00,
         '41-50': 0.95,
@@ -704,16 +989,12 @@
         '61-70': 0.85,
         '71+': 0.75
       },
-      
-      // Leber-Modifikator
       LEBER_MOD: {
         gesund: 1.00,
         leichte_fettleber: 0.90,
         fettleber: 0.80,
         lebererkrankung: 0.65
       },
-      
-      // Initiale Magenfüllung
       INITIAL_MAGENFUELLUNG: {
         'nuechtern': 0.0,
         'vor_3_4h': 0.15,
@@ -723,34 +1004,23 @@
       }
     };
     
-    /* ============================================
-       GETRÄNKE-KONFIGURATION
-       ============================================ */
-    
     const GETRAENKE_CONFIG = {
       bier: {
         menge_ml: 500,
         alkohol_prozent: 0.05,
-        trinkdauer_min: 30,
-        emoji: '🍺'
+        trinkdauer_min: 30
       },
       sekt: {
         menge_ml: 330,
         alkohol_prozent: 0.11,
-        trinkdauer_min: 30,
-        emoji: '🥂'
+        trinkdauer_min: 30
       },
       schnaps: {
         menge_ml: 40,
         alkohol_prozent: 0.40,
-        trinkdauer_min: 0,
-        emoji: '🥃'
+        trinkdauer_min: 0
       }
     };
-    
-    /* ============================================
-       MAHLZEITEN-KONFIGURATION
-       ============================================ */
     
     const MAHLZEITEN_VERDAUUNG = {
       snack: {
@@ -775,10 +1045,6 @@
       max_minuten: 240
     };
     
-    /* ============================================
-       PROMILLE-SMILEYS
-       ============================================ */
-    
     const PROMILLE_SMILEYS = [
       { max: 0.3, emoji: '😊', label: 'Leicht angeheitert' },
       { max: 0.5, emoji: '😄', label: 'Beschwingt' },
@@ -788,7 +1054,7 @@
     ];
     
     /* ============================================
-       STATE MANAGEMENT
+       STATE
        ============================================ */
     
     let userConfig = {
@@ -807,15 +1073,31 @@
     };
     
     let konsumListe = [];
-    let aktiveDrinks = [];  // NEU Session 5: Für Feedback-Emojis
     
     const STORAGE_KEYS = {
       CONFIG: 'pilsettenkonig_config',
       KONSUM: 'pilsettenkonig_konsum',
+      DISCLAIMER: 'pilsettenkonig_disclaimer',
       VERSION: 'pilsettenkonig_version'
     };
     
     let updateInterval = null;
+    
+    /* ============================================
+       TOAST-SYSTEM (NEU Session 6)
+       ============================================ */
+    
+    function showToast(message, duration = 2000) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = 'toast';
+      toast.textContent = message;
+      container.appendChild(toast);
+      
+      setTimeout(() => {
+        toast.remove();
+      }, duration);
+    }
     
     /* ============================================
        HILFSFUNKTIONEN
@@ -953,56 +1235,139 @@
     }
     
     /* ============================================
-       GETRÄNKE-FEEDBACK (NEU Session 5)
+       ZEIT BIS NÜCHTERN (NEU Session 6) - für Modal
        ============================================ */
     
-    function addDrinkFeedback(typ) {
-      const config = GETRAENKE_CONFIG[typ];
-      const dauer_ms = Math.max(5000, config.trinkdauer_min * 60 * 1000); // Min 5 Sek
+    function berechneNuechternZeit() {
+      let t = Date.now();
+      let promille = berechnePromille(t);
       
-      const drink = {
-        id: Date.now() + Math.random(),
-        emoji: config.emoji,
-        endet_um: Date.now() + dauer_ms,
-        trinkdauer_min: config.trinkdauer_min
-      };
+      const maxIterationen = 500;
+      let iterationen = 0;
       
-      aktiveDrinks.push(drink);
-      updateDrinkFeedback();
+      while (promille > 0.01 && iterationen < maxIterationen) {
+        t += 5 * 60 * 1000;
+        promille = berechnePromille(t);
+        iterationen++;
+      }
       
-      // Nach Ablauf entfernen
-      setTimeout(() => {
-        aktiveDrinks = aktiveDrinks.filter(d => d.id !== drink.id);
-        updateDrinkFeedback();
-      }, dauer_ms);
+      return t;
     }
     
-    function updateDrinkFeedback() {
-      const container = document.getElementById('getraenke-feedback');
+    function berechneFahrfaehigZeit() {
+      let t = Date.now();
+      let promille = berechnePromille(t);
       
-      if (aktiveDrinks.length === 0) {
-        container.innerHTML = '';
+      if (promille <= 0.5) return null;
+      
+      const maxIterationen = 500;
+      let iterationen = 0;
+      
+      while (promille > 0.5 && iterationen < maxIterationen) {
+        t += 5 * 60 * 1000;
+        promille = berechnePromille(t);
+        iterationen++;
+      }
+      
+      return t;
+    }
+    
+    function formatCountdown(timestamp) {
+      const diff = timestamp - Date.now();
+      if (diff <= 0) return 'jetzt';
+      
+      const stunden = Math.floor(diff / (1000 * 60 * 60));
+      const minuten = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      
+      if (stunden > 0) {
+        return `${stunden}h ${minuten}min`;
+      } else {
+        return `${minuten}min`;
+      }
+    }
+    
+    function updateZeitBisNuechtern() {
+      const promille = berechnePromille();
+      const section = document.getElementById('nuechtern-section');
+      
+      if (promille <= 0.01) {
+        section.style.display = 'none';
         return;
       }
       
-      const jetzt = Date.now();
-      let html = '';
+      section.style.display = 'block';
       
-      for (let drink of aktiveDrinks) {
-        const verbleibend_ms = drink.endet_um - jetzt;
-        const verbleibend_min = Math.ceil(verbleibend_ms / 60000);
-        
-        html += `<div class="active-drink">
-          <div>${drink.emoji}</div>
-          <div class="active-drink-time">${verbleibend_min} Min</div>
-        </div>`;
+      const nuechternZeit = berechneNuechternZeit();
+      const fahrfaehigZeit = berechneFahrfaehigZeit();
+      
+      document.getElementById('nuechtern-zeit').textContent = 
+        new Date(nuechternZeit).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
+      document.getElementById('nuechtern-countdown').textContent = 
+        formatCountdown(nuechternZeit);
+      
+      if (fahrfaehigZeit) {
+        document.getElementById('fahrfaehig-zeit').textContent = 
+          new Date(fahrfaehigZeit).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
+        document.getElementById('fahrfaehig-countdown').textContent = 
+          formatCountdown(fahrfaehigZeit);
+      } else {
+        document.getElementById('fahrfaehig-zeit').textContent = 'jetzt';
+        document.getElementById('fahrfaehig-countdown').textContent = '✓';
       }
+    }
+
+    /* ============================================
+       MODAL-FUNKTIONEN (NEU Session 6)
+       ============================================ */
+    
+    function openInfoModal() {
+      document.getElementById('info-modal').classList.add('show');
+      updateZeitBisNuechtern(); // Update beim Öffnen
+    }
+    
+    function closeInfoModal() {
+      document.getElementById('info-modal').classList.remove('show');
+    }
+    
+    // Modal schließen bei Klick auf Hintergrund
+    document.addEventListener('click', (e) => {
+      if (e.target.id === 'info-modal') {
+        closeInfoModal();
+      }
+    });
+
+    /* ============================================
+       FORTSCHRITTSBALKEN (NEU Session 6)
+       ============================================ */
+    
+    let activeProgress = [];
+    
+    function startButtonProgress(button, durationMs) {
+      const progressBar = button.querySelector('.button-progress');
+      if (!progressBar) return;
       
-      container.innerHTML = html;
+      // Reset
+      progressBar.style.transition = 'none';
+      progressBar.style.width = '100%';
+      
+      // Start Animation nach kurzem Timeout
+      setTimeout(() => {
+        progressBar.style.transition = `width ${durationMs}ms linear`;
+        progressBar.style.width = '0%';
+      }, 50);
+      
+      // Cleanup nach Ablauf
+      const progressId = Date.now();
+      activeProgress.push(progressId);
+      
+      setTimeout(() => {
+        progressBar.style.width = '0%';
+        activeProgress = activeProgress.filter(id => id !== progressId);
+      }, durationMs);
     }
     
     /* ============================================
-       UI UPDATE FUNKTIONEN
+       UI UPDATE (ERWEITERT Session 6)
        ============================================ */
     
     function updatePromilleAnzeige() {
@@ -1011,11 +1376,34 @@
       }
       
       const promille = berechnePromille();
+      const promilleDisplay = document.querySelector('.promille-value');
+      const warnungDisplay = document.querySelector('.promille-warning');
       
-      document.querySelector('.promille-value').textContent = 
-        promille.toFixed(2) + '‰';
+      promilleDisplay.textContent = promille.toFixed(2) + '‰';
+      
+      // Farbe & Warnung (NEU Session 6)
+      promilleDisplay.className = 'promille-value';
+      warnungDisplay.className = 'promille-warning';
+      warnungDisplay.textContent = '';
+      
+      if (promille >= 1.2) {
+        promilleDisplay.classList.add('kritisch');
+        warnungDisplay.classList.add('critical');
+        warnungDisplay.textContent = '⛔ Gesundheitsgefahr!';
+      } else if (promille >= 0.8) {
+        promilleDisplay.classList.add('strafbar');
+        warnungDisplay.classList.add('danger');
+        warnungDisplay.textContent = '🚫 Strafbar!';
+      } else if (promille >= 0.5) {
+        promilleDisplay.classList.add('fahrverbot');
+        warnungDisplay.classList.add('warn');
+        warnungDisplay.textContent = '⚠️ Fahrverbot!';
+      } else {
+        promilleDisplay.classList.add('ok');
+      }
       
       updateSmiley(promille);
+      // updateZeitBisNuechtern(); // Jetzt nur im Modal
     }
     
     function updateSmiley(promille) {
@@ -1024,12 +1412,12 @@
     }
     
     /* ============================================
-       GETRÄNKE/MAHLZEITEN HINZUFÜGEN
+       GETRÄNKE/MAHLZEITEN
        ============================================ */
     
-    function addGetraenk(typ) {
+    function addGetraenk(typ, buttonElement) {
       if (!userConfig.koerperwasser_L) {
-        alert('Bitte zuerst Konfiguration ausfüllen und anwenden!');
+        showToast('⚠️ Bitte zuerst Konfiguration ausfüllen!');
         return;
       }
       
@@ -1049,15 +1437,19 @@
       saveToStorage();
       updatePromilleAnzeige();
       
-      // NEU Session 5: Feedback-Emoji anzeigen
-      addDrinkFeedback(typ);
+      // NEU Session 6: Fortschrittsbalken statt Toast
+      const labels = { bier: 'Bier', sekt: 'Sekt', schnaps: 'Schnaps' };
+      const dauer_ms = Math.max(5000, config.trinkdauer_min * 60 * 1000);
+      
+      startButtonProgress(buttonElement, dauer_ms);
+      showToast(`✓ ${labels[typ]} gestartet`);
       
       console.log('🍺 Getränk hinzugefügt:', typ);
     }
     
     function addMahlzeit(typ) {
       if (!userConfig.koerperwasser_L) {
-        alert('Bitte zuerst Konfiguration ausfüllen und anwenden!');
+        showToast('⚠️ Bitte zuerst Konfiguration ausfüllen!');
         return;
       }
       
@@ -1071,11 +1463,14 @@
       konsumListe.push(mahlzeit);
       saveToStorage();
       
+      const labels = { snack: 'Snack', mahlzeit: 'Mahlzeit' };
+      showToast(`✓ ${labels[typ]} hinzugefügt`);
+      
       console.log('🍽️ Mahlzeit hinzugefügt:', typ);
     }
     
     /* ============================================
-       AUTO-UPDATE (VERBESSERT Session 5)
+       AUTO-UPDATE
        ============================================ */
     
     function startAutoUpdate() {
@@ -1085,9 +1480,7 @@
       
       updateInterval = setInterval(() => {
         updatePromilleAnzeige();
-        updateDrinkFeedback();
         
-        // NEU Session 5: Ausführlichere Console-Ausgaben
         if (userConfig.koerperwasser_L) {
           const promille = berechnePromille();
           const magenfuellung = berechneAktuelleMagenfuellung(Date.now());
@@ -1128,7 +1521,7 @@
       
       if (!geschlecht || !alter || !groesse || !gewicht || !koerperbau || 
           !trinkgewohnheiten || !leber || !letzte_mahlzeit) {
-        alert('Bitte fülle alle Felder aus!');
+        showToast('⚠️ Bitte alle Felder ausfüllen!');
         return;
       }
       
@@ -1146,10 +1539,15 @@
       userConfig.r_wert = berechneRWert(geschlecht, alter, koerperbau);
       userConfig.abbaurate = berechneAbbaurate(geschlecht, trinkgewohnheiten, alter, leber);
       
+      localStorage.setItem(STORAGE_KEYS.DISCLAIMER, 'true');
+      
       saveToStorage();
       document.getElementById('config-section').classList.remove('open');
       updatePromilleAnzeige();
       startAutoUpdate();
+      
+      // NEU Session 6: Toast statt Alert
+      showToast('✓ Konfiguration gespeichert', 3000);
       
       const magenfuellung = berechneAktuelleMagenfuellung(Date.now());
       console.log('✅ Konfiguration gespeichert:', {
@@ -1158,12 +1556,6 @@
         abbaurate: userConfig.abbaurate.toFixed(3) + ' ‰/h',
         magenfuellung: (magenfuellung * 100).toFixed(0) + '%'
       });
-      
-      alert('Konfiguration erfolgreich gespeichert!\n\n' +
-            'Körperwasser: ' + userConfig.koerperwasser_L.toFixed(2) + ' L\n' +
-            'R-Wert: ' + userConfig.r_wert.toFixed(3) + '\n' +
-            'Abbaurate: ' + userConfig.abbaurate.toFixed(3) + ' ‰/h\n' +
-            'Magenfüllung: ' + (magenfuellung * 100).toFixed(0) + '%');
     }
     
     function fillFormFields(config) {
@@ -1187,10 +1579,10 @@
       try {
         localStorage.setItem(STORAGE_KEYS.CONFIG, JSON.stringify(userConfig));
         localStorage.setItem(STORAGE_KEYS.KONSUM, JSON.stringify(konsumListe));
-        localStorage.setItem(STORAGE_KEYS.VERSION, '1.0');
+        localStorage.setItem(STORAGE_KEYS.VERSION, '2.0');
       } catch (e) {
         console.error('❌ Fehler beim Speichern:', e);
-        alert('Fehler beim Speichern der Daten.');
+        showToast('❌ Fehler beim Speichern');
       }
     }
     
@@ -1198,6 +1590,7 @@
       try {
         const configStr = localStorage.getItem(STORAGE_KEYS.CONFIG);
         const konsumStr = localStorage.getItem(STORAGE_KEYS.KONSUM);
+        const disclaimerAccepted = localStorage.getItem(STORAGE_KEYS.DISCLAIMER) === 'true';
         
         if (configStr) {
           userConfig = JSON.parse(configStr);
@@ -1213,22 +1606,26 @@
           konsumListe = JSON.parse(konsumStr);
           console.log('📂 Konsumliste geladen:', konsumListe.length, 'Einträge');
         }
+        
+        if (disclaimerAccepted) {
+          document.getElementById('disclaimer-accepted').checked = true;
+          document.getElementById('apply-config').disabled = false;
+        }
       } catch (e) {
         console.error('❌ Fehler beim Laden:', e);
       }
     }
     
     /* ============================================
-       RESET-FUNKTIONEN (NEU Session 5)
+       RESET
        ============================================ */
     
     function resetPegel() {
       if (confirm('Pegel zurücksetzen?\n\nAlle Getränke und Mahlzeiten werden gelöscht.\nDeine Nutzerdaten bleiben erhalten.')) {
         konsumListe = [];
-        aktiveDrinks = [];
         saveToStorage();
         updatePromilleAnzeige();
-        updateDrinkFeedback();
+        showToast('🔄 Pegel zurückgesetzt');
         console.log('🔄 Pegel zurückgesetzt');
       }
     }
@@ -1247,7 +1644,7 @@
        ============================================ */
     
     document.addEventListener('DOMContentLoaded', () => {
-      console.log('🍺 Pilsettenkönig - Release 1 Final (Session 5)');
+      console.log('🍺 Pilsettenkönig - Release 2.0 Session 6');
       
       loadFromStorage();
       
@@ -1256,27 +1653,19 @@
         startAutoUpdate();
       }
       
-      // Collapsible Toggle
+      // Collapsible Toggle (mit Symbol-Update)
       document.querySelectorAll('.section-header').forEach(header => {
         header.addEventListener('click', () => {
-          header.parentElement.classList.toggle('open');
+          const section = header.parentElement;
+          const icon = header.querySelector('.toggle-icon');
+          section.classList.toggle('open');
+          icon.textContent = section.classList.contains('open') ? '▲' : '▼';
         });
       });
       
-      // Info-Button Toggle
-      document.querySelectorAll('.info-btn').forEach(btn => {
-        btn.addEventListener('click', (e) => {
-          e.preventDefault();
-          const infoId = btn.getAttribute('data-info');
-          const infoText = document.getElementById(infoId);
-          infoText.classList.toggle('show');
-          
-          document.querySelectorAll('.info-text').forEach(info => {
-            if (info.id !== infoId) {
-              info.classList.remove('show');
-            }
-          });
-        });
+      // NEU Session 6: Disclaimer-Checkbox
+      document.getElementById('disclaimer-accepted').addEventListener('change', (e) => {
+        document.getElementById('apply-config').disabled = !e.target.checked;
       });
       
       // Event Listener
@@ -1286,7 +1675,7 @@
       
       document.querySelectorAll('.drink-btn').forEach(btn => {
         btn.addEventListener('click', (e) => {
-          addGetraenk(e.target.dataset.type);
+          addGetraenk(e.target.dataset.type, e.target);
         });
       });
       
@@ -1298,8 +1687,8 @@
       
       window.addEventListener('beforeunload', stopAutoUpdate);
       
-      console.log('✅ Release 1 Final - Alle Funktionen initialisiert');
-      console.log('🎉 Neue Features: Separate Reset-Buttons, Getränke-Feedback, Verbesserte Console-Logs');
+      console.log('✅ Session 6 ÜBERARBEITET - Alle Features initialisiert');
+      console.log('🎉 Neue Features: Info-Modal, Fortschrittsbalken, Kompaktes Layout');
     });
   </script>
 </body>
